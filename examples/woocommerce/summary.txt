@@ -1,0 +1,10 @@
+Redaction summary for orders.har (4 exchanges):
+  headers removed:           24 (cart-token, cookie, link, nonce, server, set-cookie, user-agent, x-robots-tag, x-wp-nonce)
+  cookies removed:           18
+  query parameters redacted: 6 (consumer_key, consumer_secret)
+  JSON values redacted:      67
+  form fields redacted:      0
+  identifiers replaced:      43 (11 distinct)
+  hosts replaced:            11 (now shop.example.test)
+  bodies omitted:            0
+Review the output before sharing it: automatic sanitization does not guarantee anonymization.

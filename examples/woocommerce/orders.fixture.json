@@ -1,0 +1,472 @@
+{
+    "format": "fixture-forge-http/1",
+    "generator": {
+        "name": "fixture-forge-http",
+        "version": "0.1.0"
+    },
+    "notice": "Sanitized automatically by fixture-forge-http. Anonymization is not guaranteed: review this file before sharing it.",
+    "exchanges": [
+        {
+            "name": "GET /wp-json/wc/v3/orders",
+            "request": {
+                "method": "GET",
+                "url": "https://shop.example.test/wp-json/wc/v3/orders",
+                "query": [
+                    [
+                        "consumer_key",
+                        "[REDACTED]"
+                    ],
+                    [
+                        "consumer_secret",
+                        "[REDACTED]"
+                    ],
+                    [
+                        "per_page",
+                        "2"
+                    ],
+                    [
+                        "status",
+                        "processing"
+                    ]
+                ],
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "content-type": "application/json; charset=UTF-8",
+                    "x-wp-total": "2",
+                    "x-wp-totalpages": "1"
+                },
+                "body": {
+                    "mime_type": "application/json",
+                    "json": [
+                        {
+                            "id": 1001,
+                            "parent_id": 0,
+                            "status": "processing",
+                            "currency": "EUR",
+                            "total": "59.00",
+                            "customer_id": 1002,
+                            "customer_note": "[REDACTED]",
+                            "billing": {
+                                "first_name": "[REDACTED]",
+                                "last_name": "[REDACTED]",
+                                "company": "",
+                                "address_1": "[REDACTED]",
+                                "address_2": "",
+                                "city": "Helsinki",
+                                "state": "",
+                                "postcode": "[REDACTED]",
+                                "country": "FI",
+                                "email": "user-0001@shop.example.test",
+                                "phone": "[REDACTED]"
+                            },
+                            "shipping": {
+                                "first_name": "[REDACTED]",
+                                "last_name": "[REDACTED]",
+                                "company": "",
+                                "address_1": "[REDACTED]",
+                                "address_2": "",
+                                "city": "Helsinki",
+                                "state": "",
+                                "postcode": "[REDACTED]",
+                                "country": "FI"
+                            },
+                            "payment_method": "stripe",
+                            "transaction_id": "id-0001",
+                            "customer_ip_address": "[REDACTED]",
+                            "customer_user_agent": "[REDACTED]",
+                            "date_created": "2026-11-20T10:15:00",
+                            "line_items": [
+                                {
+                                    "id": 1003,
+                                    "name": "[REDACTED]",
+                                    "product_id": 1004,
+                                    "variation_id": 0,
+                                    "quantity": 1,
+                                    "total": "59.00",
+                                    "sku": "HOODIE-S",
+                                    "meta_data": [
+                                        {
+                                            "id": 1005,
+                                            "key": "_reduced_stock",
+                                            "value": "[REDACTED]"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "meta_data": [
+                                {
+                                    "id": 1006,
+                                    "key": "_stripe_customer_secret",
+                                    "value": "[REDACTED]"
+                                }
+                            ],
+                            "_links": {
+                                "self": [
+                                    {
+                                        "href": "https://shop.example.test/wp-json/wc/v3/orders/1001"
+                                    }
+                                ],
+                                "customer": [
+                                    {
+                                        "href": "https://shop.example.test/wp-json/wc/v3/customers/1002"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 1007,
+                            "parent_id": 0,
+                            "status": "processing",
+                            "currency": "EUR",
+                            "total": "24.50",
+                            "customer_id": 1002,
+                            "customer_note": "[REDACTED]",
+                            "billing": {
+                                "first_name": "[REDACTED]",
+                                "last_name": "[REDACTED]",
+                                "company": "",
+                                "address_1": "[REDACTED]",
+                                "address_2": "",
+                                "city": "Helsinki",
+                                "state": "",
+                                "postcode": "[REDACTED]",
+                                "country": "FI",
+                                "email": "user-0001@shop.example.test",
+                                "phone": "[REDACTED]"
+                            },
+                            "shipping": {
+                                "first_name": "[REDACTED]",
+                                "last_name": "[REDACTED]",
+                                "company": "",
+                                "address_1": "[REDACTED]",
+                                "address_2": "",
+                                "city": "Helsinki",
+                                "state": "",
+                                "postcode": "[REDACTED]",
+                                "country": "FI"
+                            },
+                            "payment_method": "stripe",
+                            "transaction_id": "id-0001",
+                            "customer_ip_address": "[REDACTED]",
+                            "customer_user_agent": "[REDACTED]",
+                            "date_created": "2026-11-20T10:15:00",
+                            "line_items": [
+                                {
+                                    "id": 1003,
+                                    "name": "[REDACTED]",
+                                    "product_id": 1004,
+                                    "variation_id": 0,
+                                    "quantity": 1,
+                                    "total": "24.50",
+                                    "sku": "HOODIE-S",
+                                    "meta_data": [
+                                        {
+                                            "id": 1005,
+                                            "key": "_reduced_stock",
+                                            "value": "[REDACTED]"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "meta_data": [
+                                {
+                                    "id": 1006,
+                                    "key": "_stripe_customer_secret",
+                                    "value": "[REDACTED]"
+                                }
+                            ],
+                            "_links": {
+                                "self": [
+                                    {
+                                        "href": "https://shop.example.test/wp-json/wc/v3/orders/1007"
+                                    }
+                                ],
+                                "customer": [
+                                    {
+                                        "href": "https://shop.example.test/wp-json/wc/v3/customers/1002"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "GET /wp-json/wc/v3/customers/1002",
+            "request": {
+                "method": "GET",
+                "url": "https://shop.example.test/wp-json/wc/v3/customers/1002",
+                "query": [
+                    [
+                        "consumer_key",
+                        "[REDACTED]"
+                    ],
+                    [
+                        "consumer_secret",
+                        "[REDACTED]"
+                    ]
+                ],
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "content-type": "application/json; charset=UTF-8"
+                },
+                "body": {
+                    "mime_type": "application/json",
+                    "json": {
+                        "id": 1002,
+                        "email": "user-0001@shop.example.test",
+                        "first_name": "[REDACTED]",
+                        "last_name": "[REDACTED]",
+                        "username": "[REDACTED]",
+                        "role": "customer",
+                        "billing": {
+                            "first_name": "[REDACTED]",
+                            "last_name": "[REDACTED]",
+                            "company": "",
+                            "address_1": "[REDACTED]",
+                            "address_2": "",
+                            "city": "Helsinki",
+                            "state": "",
+                            "postcode": "[REDACTED]",
+                            "country": "FI",
+                            "email": "user-0001@shop.example.test",
+                            "phone": "[REDACTED]"
+                        },
+                        "is_paying_customer": true,
+                        "avatar_url": "[REDACTED]",
+                        "_links": {
+                            "self": [
+                                {
+                                    "href": "https://shop.example.test/wp-json/wc/v3/customers/1002"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "name": "POST /wp-json/wc/v3/orders",
+            "request": {
+                "method": "POST",
+                "url": "https://shop.example.test/wp-json/wc/v3/orders",
+                "query": [
+                    [
+                        "consumer_key",
+                        "[REDACTED]"
+                    ],
+                    [
+                        "consumer_secret",
+                        "[REDACTED]"
+                    ]
+                ],
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json"
+                },
+                "body": {
+                    "mime_type": "application/json",
+                    "json": {
+                        "customer_id": 1002,
+                        "set_paid": false,
+                        "billing": {
+                            "first_name": "[REDACTED]",
+                            "last_name": "[REDACTED]",
+                            "company": "",
+                            "address_1": "[REDACTED]",
+                            "address_2": "",
+                            "city": "Helsinki",
+                            "state": "",
+                            "postcode": "[REDACTED]",
+                            "country": "FI",
+                            "email": "user-0001@shop.example.test",
+                            "phone": "[REDACTED]"
+                        },
+                        "customer_note": "[REDACTED]",
+                        "line_items": [
+                            {
+                                "product_id": 1004,
+                                "quantity": 1
+                            }
+                        ],
+                        "payment_details": "[REDACTED]"
+                    }
+                }
+            },
+            "response": {
+                "status": 201,
+                "headers": {
+                    "content-type": "application/json; charset=UTF-8"
+                },
+                "body": {
+                    "mime_type": "application/json",
+                    "json": {
+                        "id": 1008,
+                        "parent_id": 0,
+                        "status": "pending",
+                        "currency": "EUR",
+                        "total": "12.00",
+                        "customer_id": 1002,
+                        "customer_note": "[REDACTED]",
+                        "billing": {
+                            "first_name": "[REDACTED]",
+                            "last_name": "[REDACTED]",
+                            "company": "",
+                            "address_1": "[REDACTED]",
+                            "address_2": "",
+                            "city": "Helsinki",
+                            "state": "",
+                            "postcode": "[REDACTED]",
+                            "country": "FI",
+                            "email": "user-0001@shop.example.test",
+                            "phone": "[REDACTED]"
+                        },
+                        "shipping": {
+                            "first_name": "[REDACTED]",
+                            "last_name": "[REDACTED]",
+                            "company": "",
+                            "address_1": "[REDACTED]",
+                            "address_2": "",
+                            "city": "Helsinki",
+                            "state": "",
+                            "postcode": "[REDACTED]",
+                            "country": "FI"
+                        },
+                        "payment_method": "stripe",
+                        "transaction_id": "id-0001",
+                        "customer_ip_address": "[REDACTED]",
+                        "customer_user_agent": "[REDACTED]",
+                        "date_created": "2026-11-20T10:15:00",
+                        "line_items": [
+                            {
+                                "id": 1003,
+                                "name": "[REDACTED]",
+                                "product_id": 1004,
+                                "variation_id": 0,
+                                "quantity": 1,
+                                "total": "12.00",
+                                "sku": "HOODIE-S",
+                                "meta_data": [
+                                    {
+                                        "id": 1005,
+                                        "key": "_reduced_stock",
+                                        "value": "[REDACTED]"
+                                    }
+                                ]
+                            }
+                        ],
+                        "meta_data": [
+                            {
+                                "id": 1006,
+                                "key": "_stripe_customer_secret",
+                                "value": "[REDACTED]"
+                            }
+                        ],
+                        "_links": {
+                            "self": [
+                                {
+                                    "href": "https://shop.example.test/wp-json/wc/v3/orders/1008"
+                                }
+                            ],
+                            "customer": [
+                                {
+                                    "href": "https://shop.example.test/wp-json/wc/v3/customers/1002"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "name": "POST /wp-json/wc/store/v1/cart/add-item",
+            "request": {
+                "method": "POST",
+                "url": "https://shop.example.test/wp-json/wc/store/v1/cart/add-item",
+                "query": [],
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/x-www-form-urlencoded"
+                },
+                "body": {
+                    "mime_type": "application/x-www-form-urlencoded",
+                    "form": [
+                        [
+                            "id",
+                            "1004"
+                        ],
+                        [
+                            "quantity",
+                            "1"
+                        ],
+                        [
+                            "customer_email",
+                            "user-0001@shop.example.test"
+                        ]
+                    ]
+                }
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "content-type": "application/json; charset=UTF-8"
+                },
+                "body": {
+                    "mime_type": "application/json",
+                    "json": {
+                        "items_count": 1,
+                        "items": [
+                            {
+                                "key": "id-0002",
+                                "id": 1004,
+                                "quantity": 1,
+                                "name": "[REDACTED]"
+                            }
+                        ],
+                        "billing_address": {
+                            "first_name": "[REDACTED]",
+                            "last_name": "[REDACTED]",
+                            "company": "",
+                            "address_1": "[REDACTED]",
+                            "address_2": "",
+                            "city": "Helsinki",
+                            "state": "",
+                            "postcode": "[REDACTED]",
+                            "country": "FI",
+                            "email": "user-0001@shop.example.test",
+                            "phone": "[REDACTED]"
+                        },
+                        "payment_requirements": [
+                            "products"
+                        ]
+                    }
+                }
+            }
+        }
+    ],
+    "redaction": {
+        "exchanges": 4,
+        "headers_removed": 24,
+        "cookies_removed": 18,
+        "query_params_redacted": 6,
+        "json_values_redacted": 67,
+        "form_fields_redacted": 0,
+        "identifiers_replaced": 43,
+        "distinct_identifiers": 11,
+        "hosts_replaced": 11,
+        "bodies_omitted": 0
+    }
+}
