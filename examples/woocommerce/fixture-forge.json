@@ -1,0 +1,8 @@
+{
+    "version": 1,
+    "placeholder_host": "shop.example.test",
+    "remove_headers": ["server", "x-robots-tag", "link"],
+    "redact_keys": ["avatar_url"],
+    "redact_json_paths": ["$..customer_note", "$..meta_data[*].value", "$..payment_details"],
+    "synthetic_id_paths": ["$.items[*].key"]
+}
