@@ -1,0 +1,10 @@
+# LF everywhere so fixtures are byte-identical on every platform.
+* text=auto eol=lf
+# Test inputs keep their exact bytes.
+tests/fixtures/** -text -diff
+# Keep development files out of `composer install --prefer-dist` archives.
+/.github export-ignore
+/tests export-ignore
+/examples export-ignore
+/phpunit.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
