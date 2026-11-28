@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (PHP ${{ matrix.php }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        php: ["8.3", "8.4", "8.5"]
+        include:
+          - os: windows-latest
+            php: "8.3"
+          - os: macos-latest
+            php: "8.3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Validate composer.json and composer.lock
+        run: composer validate --strict
+      - name: Install locked dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Static analysis (PHPStan level 8)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: Tests
+        run: vendor/bin/phpunit --no-progress
+      - name: CLI converts the demo to the committed fixture
+        shell: bash
+        run: |
+          php bin/fixture-forge convert examples/woocommerce/orders.har --stdout \
+            --config examples/woocommerce/fixture-forge.json >fixture.json 2>summary.txt
+          diff examples/woocommerce/orders.fixture.json fixture.json
+          diff examples/woocommerce/summary.txt summary.txt
+
+  dependencies:
+    name: dependency audit and licences
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Known vulnerabilities
+        run: composer audit --locked
+      - name: No runtime dependencies (see docs/license-review.md)
+        run: |
+          deps=$(composer show --locked --no-dev --name-only)
+          if [ -n "$deps" ]; then echo "Unexpected runtime dependencies:"; echo "$deps"; exit 1; fi
+      - name: Development dependencies use allowed licences
+        run: |
+          composer licenses --format=json | php -r '
+            $allowed = ["MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "ISC"];
+            $bad = [];
+            foreach (json_decode(stream_get_contents(STDIN), true)["dependencies"] as $name => $info) {
+                if (array_diff($info["license"], $allowed) !== [] || $info["license"] === []) {
+                    $bad[] = $name . " (" . implode(", ", $info["license"]) . ")";
+                }
+            }
+            if ($bad !== []) { fwrite(STDERR, "Review these licences in docs/license-review.md:\n" . implode("\n", $bad) . "\n"); exit(1); }
+            echo "All licences allowed.\n";'
+
+  ci:
+    name: ci
+    if: always()
+    needs: [test, dependencies]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = "success" ] || exit 1; done
