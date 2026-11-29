@@ -1,6 +1,8 @@
 # fixture-forge-http
 
 [![CI](https://github.com/jahau/fixture-forge-http/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/fixture-forge-http/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahau/fixture-forge-http)](https://github.com/jahau/fixture-forge-http/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A PHP 8.3+ command-line tool that converts **explicitly supplied** HAR files and JSON HTTP
 examples into sanitized, deterministic test fixtures. Record a few requests in the browser or a
