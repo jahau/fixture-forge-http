@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up credentials in the example and the sanitizer tests"
+regexes = [
+  '''^sk_live_51ExampleSecret$''',
+  '''^cs_fedcba9876543210$''',
+  '''^ck_0123456789abcdef$''',
+]
